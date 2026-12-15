@@ -7,9 +7,7 @@
   <artifactId>ProyectoFinal</artifactId>
   <version>0.0.1-SNAPSHOT</version>
 
-  <name>ProyectoFinal</name>
-  <!-- FIXME change it to the project's website -->
-  <url>http://www.example.com</url>
+  <name>pollito_meimei</name>
 
   <properties>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>

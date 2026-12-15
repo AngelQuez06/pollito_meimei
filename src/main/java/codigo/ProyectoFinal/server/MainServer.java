@@ -18,7 +18,7 @@ public class MainServer {
 		
 		try {
 			server = new ServerSocket(40103);
-			System.out.println("\nServidor Pollito Mey Mey iniciado en el puerto 40103...");
+			System.out.println("\nServidor Pollito MeiMei iniciado en el puerto 40103...");
 			
 			// Ciclo infinito aceptando clientes
 			while (true) {

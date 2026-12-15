@@ -10,7 +10,7 @@ import com.formdev.flatlaf.FlatDarkLaf;
 import codigo.ProyectoFinal.controller.AdminController;
 
 /**
- * Vista del Panel Gerencial "Pollito Mey Mey". Muestra un dashboard con
+ * Vista del Panel Gerencial "Pollito MeiMei". Muestra un dashboard con
  * métricas de ventas, pedidos por estado, top de productos y actividad reciente
  * en tiempo real.
  */
@@ -78,7 +78,7 @@ public class AdminView {
 	 * del diseño usando un BorderLayout: Header arriba, Cuerpo al centro y Footer abajo.
 	 */
 	private void initialize() {
-		frame = new JFrame("Panel Gerencial — Pollito Mey Mey");
+		frame = new JFrame("Panel Gerencial — Pollito MeiMei");
 		frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 		frame.setSize(1100, 720);
 		frame.setLocationRelativeTo(null);
@@ -99,7 +99,7 @@ public class AdminView {
 		h.setBackground(COLOR_TARJETA);
 		h.setBorder(new EmptyBorder(16, 24, 16, 24));
 
-		JLabel titulo = new JLabel("🍗  Panel Gerencial — POLLITO MEY MEY");
+		JLabel titulo = new JLabel("🍗  Panel Gerencial — POLLITO MEIMEI");
 		titulo.setFont(new Font("SansSerif", Font.BOLD, 22));
 		titulo.setForeground(COLOR_NARANJA);
 
@@ -270,7 +270,7 @@ public class AdminView {
 		JPanel f = new JPanel(new FlowLayout(FlowLayout.RIGHT));
 		f.setBackground(COLOR_TARJETA);
 		f.setBorder(new EmptyBorder(8, 16, 8, 16));
-		JLabel l = new JLabel("Pollito Mey Mey © 2026  •  EagleCoders  •  La Salle");
+		JLabel l = new JLabel("Pollito MeiMei © 2026  •  EagleCoders  •  La Salle");
 		l.setForeground(COLOR_SUBTEXTO);
 		l.setFont(new Font("SansSerif", Font.PLAIN, 11));
 		f.add(l);

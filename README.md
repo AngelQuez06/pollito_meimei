@@ -1,6 +1,8 @@
-# Pollito Mey Mey — Restaurant Self-Service & Operations System
+# Pollito MeiMei
 
-A desktop **Client–Server** application built in **Java 17** for **Pollito Mey Mey**, a local restaurant and rotisserie chicken shop. It combines a self-service ordering kiosk, a real-time kitchen monitor, and an administrative sales dashboard, all connected over TCP sockets and backed by an embedded **SQLite** database.
+*Restaurant Self-Service & Operations System*
+
+A desktop **Client–Server** application built in **Java 17** for **Pollito MeiMei**, a local restaurant and rotisserie chicken shop. It combines a self-service ordering kiosk, a real-time kitchen monitor, and an administrative sales dashboard, all connected over TCP sockets and backed by an embedded **SQLite** database.
 
 ---
 
@@ -19,6 +21,26 @@ This project aligns with **SDG 9: Industry, Innovation and Infrastructure**, spe
 
 ---
 
+## Screenshots & Demo
+
+### Self-Service Kiosk (`KioscoView`)
+| Menu & Categories | Customization (Strategy + Decorator) |
+| :---: | :---: |
+| ![Kiosk Menu](docs/screenshots/01_kiosco_menu.png) | ![Dish Customization](docs/screenshots/02_kiosco_personalizar.png) |
+
+| Real-Time Order Tracking (`State`) | Order Ready |
+| :---: | :---: |
+| ![In Preparation](docs/screenshots/05_kiosco_en_preparacion.png) | ![Delivered](docs/screenshots/06_kiosco_entregado.png) |
+
+### Kitchen Monitor (`CocinaView`) & Sales Dashboard (`AdminView`)
+| Kitchen Monitor (`Observer`) | Management Dashboard |
+| :---: | :---: |
+| ![Kitchen Monitor](docs/screenshots/09_cocina_monitor.png) | ![Admin Dashboard](docs/screenshots/10_admin_dashboard.png) |
+
+- **Full Demo Video**: [Watch Demo (`demo_pollito_meimei.mp4`)](docs/video/demo_pollito_meimei.mp4)
+
+---
+
 ## Tech Stack
 
 - **Language**: Java 17
@@ -26,38 +48,6 @@ This project aligns with **SDG 9: Industry, Innovation and Infrastructure**, spe
 - **UI**: Java Swing + [FlatLaf 3.7.1](https://www.formdev.com/flatlaf/) (`FlatDarkLaf`)
 - **Database**: SQLite (`sqlite-jdbc` 3.53.0.0)
 - **Networking**: Java TCP/IP `ServerSocket` & `Socket` (port `40103`) with object serialization and multithreading
-
----
-
-## Project Structure
-
-```text
-src/main/java/codigo/ProyectoFinal/
-├── AppLauncher.java              # Optional single-click launcher for demos
-├── controller/
-│   ├── AdminController.java      # Async socket requests for AdminView
-│   └── KioscoController.java     # Socket client, auto-reconnect, .txt ticket generator
-├── dao/
-│   └── ConexionDB.java           # SQLite Singleton DAO & transactions
-├── model/
-│   ├── Producto.java             # Menu item entity (Strategy context)
-│   ├── DetalleOrden.java         # Order line item (product + quantity)
-│   ├── Orden.java                # Order aggregate (State context)
-│   ├── decorator/                # ProductoExtra, ExtraQueso, AgrandarCombo
-│   ├── state/                    # Estado, EstadoPendiente, EstadoEnPreparacion, EstadoEntregado
-│   └── strategy/                 # Descuento, PrecioNormal, DescuentoEstudiante
-├── server/
-│   ├── MainServer.java           # TCP ServerSocket listener (port 40103)
-│   └── MeseroServer.java         # Multithreaded client handler (Runnable)
-├── service/
-│   ├── RestauranteService.java   # Facade + Observer broadcaster + kitchen timer
-│   └── ReporteService.java       # Sales summary helper
-└── view/
-    ├── KioscoView.java           # 4-step self-service kiosk UI
-    ├── CocinaView.java           # 3-column real-time kitchen display
-    ├── AdminView.java            # Auto-refreshing management dashboard
-    └── ImageManager.java         # ImageIO loader, cache & thumbnail scaler
-```
 
 ---
 
@@ -88,6 +78,68 @@ src/main/java/codigo/ProyectoFinal/
 
 ---
 
+## Repository Structure
+
+```text
+pollito_meimei/
+├── .gitignore
+├── .mvn/
+│   ├── jvm.config
+│   └── maven.config
+├── docs/
+│   ├── screenshots/
+│   │   ├── 01_kiosco_menu.png
+│   │   ├── 02_kiosco_personalizar.png
+│   │   ├── 03_kiosco_carrito.png
+│   │   ├── 04_kiosco_resumen_pago.png
+│   │   ├── 05_kiosco_en_preparacion.png
+│   │   ├── 06_kiosco_entregado.png
+│   │   ├── 07_kiosco_pendiente_ticket.png
+│   │   ├── 08_ticket_digital.png
+│   │   ├── 09_cocina_monitor.png
+│   │   └── 10_admin_dashboard.png
+│   └── video/
+│       └── demo_pollito_meimei.mp4
+├── fonts/
+│   ├── Indivisa Display Sans-Heavy.ttf
+│   └── Indivisa Text Serif Regular.ttf
+├── src/
+│   ├── main/
+│   │   ├── java/codigo/ProyectoFinal/
+│   │   │   ├── AppLauncher.java              # Optional single-click launcher for demos
+│   │   │   ├── controller/
+│   │   │   │   ├── AdminController.java      # Async socket requests for AdminView
+│   │   │   │   └── KioscoController.java     # Socket client, auto-reconnect, .txt ticket generator
+│   │   │   ├── dao/
+│   │   │   │   └── ConexionDB.java           # SQLite Singleton DAO & transactions
+│   │   │   ├── model/
+│   │   │   │   ├── DetalleOrden.java         # Order line item (product + quantity)
+│   │   │   │   ├── Orden.java                # Order aggregate (State context)
+│   │   │   │   ├── Producto.java             # Menu item entity (Strategy context)
+│   │   │   │   ├── decorator/                # AgrandarCombo, ExtraQueso, ProductoExtra
+│   │   │   │   ├── state/                    # Estado, EstadoEnPreparacion, EstadoEntregado, EstadoPendiente
+│   │   │   │   └── strategy/                 # Descuento, DescuentoEstudiante, PrecioNormal
+│   │   │   ├── server/
+│   │   │   │   ├── MainServer.java           # TCP ServerSocket listener (port 40103)
+│   │   │   │   └── MeseroServer.java         # Multithreaded client handler (Runnable)
+│   │   │   ├── service/
+│   │   │   │   ├── ReporteService.java       # Sales summary helper
+│   │   │   │   └── RestauranteService.java   # Facade + Observer broadcaster + kitchen timer
+│   │   │   └── view/
+│   │   │       ├── AdminView.java            # Auto-refreshing management dashboard
+│   │   │       ├── CocinaView.java           # 3-column real-time kitchen display
+│   │   │       ├── ImageManager.java         # ImageIO loader, cache & thumbnail scaler
+│   │   │       └── KioscoView.java           # 4-step self-service kiosk UI
+│   │   └── resources/images/                 # 18 menu item product images
+│   └── test/java/codigo/ProyectoFinal/
+│       └── AppTest.java                      # JUnit 5 unit tests for domain & patterns
+├── pom.xml
+├── README.md
+└── restaurante.db
+```
+
+---
+
 ## How to Run
 
 ### Option 1: Single-Click Demo (`AppLauncher`)
@@ -105,28 +157,30 @@ Run the classes in this order:
 mvn test
 ```
 
----
-
-## Screenshots & Demo
-
-### Self-Service Kiosk (`KioscoView`)
-| Menu & Categories | Customization (Strategy + Decorator) |
-| :---: | :---: |
-| ![Kiosk Menu](docs/screenshots/01_kiosco_menu.png) | ![Dish Customization](docs/screenshots/02_kiosco_personalizar.png) |
-
-| Real-Time Order Tracking (`State`) | Order Ready |
-| :---: | :---: |
-| ![In Preparation](docs/screenshots/05_kiosco_en_preparacion.png) | ![Delivered](docs/screenshots/06_kiosco_entregado.png) |
-
-### Kitchen Monitor (`CocinaView`) & Sales Dashboard (`AdminView`)
-| Kitchen Monitor (`Observer`) | Management Dashboard |
-| :---: | :---: |
-| ![Kitchen Monitor](docs/screenshots/09_cocina_monitor.png) | ![Admin Dashboard](docs/screenshots/10_admin_dashboard.png) |
-
-- **Full Demo Video**: [Watch Demo (`demo_pollito_mey_mey.mp4`)](docs/video/demo_pollito_mey_mey.mp4)
-
----
-
-## Database Note
+### Database Note
 
 The included `restaurante.db` comes pre-populated with the 18 menu items in `Productos`, while `Ordenes` and `Detalle_Orden` are empty with `AUTOINCREMENT` counters reset so your first order starts at folio `#1`.
+
+---
+
+## Current Limitations & Future Work
+
+- **Order Detail Persistence**: `Detalle_Orden` currently stores the base product ID and quantity; future versions can add columns for unit price paid, applied discounts, and extras (`ExtraQueso`, `AgrandarCombo`) for full item-level auditing.
+- **In-Memory Kitchen Timer**: Order progression (`Pendiente` → `En preparación` → `Entregado`) runs in background threads; if `MainServer` restarts mid-order, active timers are not automatically resumed.
+- **Cumulative Sales Summary**: `generarCorteDeCaja()` reports total historical orders and revenue; adding a date filter would support daily cash-register closing reports.
+- **Network Scope**: TCP communication uses Java object serialization without TLS or deserialization filters, so it is intended for trusted local or LAN environments.
+
+---
+
+## Authors & Context
+
+Developed as the final project for the **Object-Oriented Programming** course (Faculty of Engineering, Universidad La Salle México):
+
+- **Angel Santiago Quezada Tapia** ([@AngelQuez06](https://github.com/AngelQuez06))
+- **Luis Gabriel Buendía Cortés**
+
+---
+
+## Usage & Rights
+
+**All Rights Reserved.** This repository is published for portfolio and reference purposes only. You may inspect it as a guide, but copying, redistributing, or submitting this code as your own work is not permitted without explicit permission.

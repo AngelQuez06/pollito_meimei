@@ -65,7 +65,7 @@ public class CocinaView {
     }
 
     private void initialize() {
-        frame = new JFrame("MeyMey - Monitor de Cocina");
+        frame = new JFrame("Pollito MeiMei — Monitor de Cocina");
         frame.setBounds(100, 100, 1050, 620);
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         frame.getContentPane().setLayout(new BorderLayout(0, 8));

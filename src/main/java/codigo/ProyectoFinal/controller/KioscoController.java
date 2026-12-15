@@ -40,7 +40,7 @@ public class KioscoController {
 			this.conexion = new Socket("localhost", 40103);
 			this.out = new ObjectOutputStream(conexion.getOutputStream());
 			this.in = new ObjectInputStream(conexion.getInputStream());
-			SwingUtilities.invokeLater(() -> vista.actualizarEstado("¡Bienvenido a Pollito Mey Mey!"));
+			SwingUtilities.invokeLater(() -> vista.actualizarEstado("¡Bienvenido a Pollito MeiMei!"));
 			return true;
 		} catch (Exception e) {
 			cerrarConexion();
@@ -241,10 +241,10 @@ public class KioscoController {
 			directorio.mkdir();
 		}
 
-		String nombreArchivo = "tickets/Ticket_PollitoMeyMey_" + folio + ".txt";
+		String nombreArchivo = "tickets/Ticket_PollitoMeiMei_" + folio + ".txt";
 		try (FileWriter writer = new FileWriter(nombreArchivo)) {
 			writer.write("=========================================\n");
-			writer.write("          POLLITO MEY MEY\n");
+			writer.write("          POLLITO MEIMEI\n");
 			writer.write("        Sucursal EagleCoders\n");
 			writer.write("=========================================\n");
 			writer.write("Folio de Orden: #" + folio + "\n");

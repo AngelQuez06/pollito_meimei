@@ -166,7 +166,7 @@ public class KioscoView {
 	}
 
 	private void initialize() {
-		frame = new JFrame("Kiosco de Autoservicio — Pollito Mey Mey");
+		frame = new JFrame("Kiosco de Autoservicio — Pollito MeiMei");
 		frame.setExtendedState(JFrame.MAXIMIZED_BOTH);
 		frame.setMinimumSize(new Dimension(1100, 700));
 		frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
@@ -180,7 +180,7 @@ public class KioscoView {
 		JPanel panelHeader = new JPanel(new BorderLayout());
 		panelHeader.setOpaque(false);
 
-		JLabel lblLogo = new JLabel("🍗  POLLITO MEY MEY");
+		JLabel lblLogo = new JLabel("🍗  POLLITO MEIMEI");
 		lblLogo.setFont(new Font("SansSerif", Font.BOLD, 26));
 		lblLogo.setForeground(COLOR_NARANJA);
 		panelHeader.add(lblLogo, BorderLayout.WEST);

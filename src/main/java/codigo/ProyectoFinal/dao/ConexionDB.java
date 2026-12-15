@@ -238,7 +238,7 @@ public class ConexionDB {
 	}
 	
 	/* Método generarCorteDeCaja: Es el "contador" del gerente. Hace una consulta rápida con funciones matemáticas de SQL (COUNT y SUM) 
-	 * para sacar cuántos pedidos se hicieron en el día y cuánto dinero total ha entrado al restaurante "Pollito Mey Mey".
+	 * para sacar cuántos pedidos se hicieron en el día y cuánto dinero total ha entrado al restaurante "Pollito MeiMei".
 	 */
 	public String generarCorteDeCaja() {
 		Connection conn = null;

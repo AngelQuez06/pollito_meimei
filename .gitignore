@@ -2,8 +2,9 @@
 target/
 *.class
 
-# IDE local configs (IntelliJ & Eclipse)
+# IDE local configs (IntelliJ, Eclipse & VS Code)
 .idea/
+.vscode/
 .settings/
 .classpath
 .project
