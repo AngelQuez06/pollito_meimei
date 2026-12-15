@@ -30,12 +30,12 @@ This project aligns with **SDG 9: Industry, Innovation and Infrastructure**, spe
 
 | Real-Time Order Tracking (`State`) | Order Ready |
 | :---: | :---: |
-| ![In Preparation](docs/screenshots/05_kiosco_en_preparacion.png) | ![Delivered](docs/screenshots/06_kiosco_entregado.png) |
+| ![In Preparation](docs/screenshots/07_kiosco_en_preparacion.png) | ![Delivered](docs/screenshots/08_kiosco_entregado.png) |
 
 ### Kitchen Monitor (`CocinaView`) & Sales Dashboard (`AdminView`)
 | Kitchen Monitor (`Observer`) | Management Dashboard |
 | :---: | :---: |
-| ![Kitchen Monitor](docs/screenshots/09_cocina_monitor.png) | ![Admin Dashboard](docs/screenshots/10_admin_dashboard.png) |
+| ![Kitchen Monitor](docs/screenshots/10_cocina_monitor.png) | ![Admin Dashboard](docs/screenshots/11_admin_dashboard.png) |
 
 - **Full Demo Video**: [Watch Demo (`demo_pollito_meimei.mp4`)](docs/video/demo_pollito_meimei.mp4)
 
@@ -88,16 +88,17 @@ pollito_meimei/
 │   └── maven.config
 ├── docs/
 │   ├── screenshots/
-│   │   ├── 01_kiosco_menu.png
-│   │   ├── 02_kiosco_personalizar.png
+│   │   ├── 01_kiosco_menu.jpg
+│   │   ├── 02_kiosco_personalizar.jpg
 │   │   ├── 03_kiosco_carrito.png
 │   │   ├── 04_kiosco_resumen_pago.png
-│   │   ├── 05_kiosco_en_preparacion.png
-│   │   ├── 06_kiosco_entregado.png
-│   │   ├── 07_kiosco_pendiente_ticket.png
-│   │   ├── 08_ticket_digital.png
-│   │   ├── 09_cocina_monitor.png
-│   │   └── 10_admin_dashboard.png
+│   │   ├── 05_kiosco_orden_confirmada.png
+│   │   ├── 06_kiosco_pendiente.png
+│   │   ├── 07_kiosco_en_preparacion.png
+│   │   ├── 08_kiosco_entregado.png
+│   │   ├── 09_ticket_digital.png
+│   │   ├── 10_cocina_monitor.png
+│   │   └── 11_admin_dashboard.png
 │   └── video/
 │       └── demo_pollito_meimei.mp4
 ├── fonts/
